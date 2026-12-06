@@ -924,12 +924,9 @@ static int PutMemory( libzip_writer_t writer, const uint8_t* data, size_t size, 
     {
         size_t capacity = dmcomp_deflate_bound( size );
         uint8_t* packed = Dmod_Malloc( capacity );
-        void* workspace = Dmod_Malloc( dmcomp_deflate_workspace_size() );   /* ~330 kB, from the heap of this module */
         size_t produced = 0;
-        int status = packed != NULL && workspace != NULL
-                   ? dmcomp_deflate_ws( data, size, packed, capacity, &produced, level > 9 ? 9 : level, workspace )
-                   : DMCOMP_ERR_MEMORY;
-        Dmod_Free( workspace );
+        int status = packed != NULL ? dmcomp_deflate( data, size, packed, capacity, &produced, level > 9 ? 9 : level )
+                                    : DMCOMP_ERR_MEMORY;    /* ~330 kB of work memory inside */
         if( status == DMCOMP_OK && produced < size )
         {
             int result = BeginEntry( writer, writer->name, LIBZIP_METHOD_DEFLATE, crc, (uint32_t)produced, (uint32_t)size, false );
