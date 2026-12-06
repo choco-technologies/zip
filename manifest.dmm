@@ -1,0 +1,9 @@
+# Include dynamically generated versions list from latest release
+$include https://github.com/choco-technologies/zip/releases/download/vlatest/versions.dmm
+
+# The library: reading and writing of ZIP archives
+libzip https://github.com/choco-technologies/zip/releases/download/v<version>/libzip-v<version>-<arch_name>.zip
+
+# The commands (thin shells over libzip)
+zip https://github.com/choco-technologies/zip/releases/download/v<version>/zip-v<version>-<arch_name>.zip
+unzip https://github.com/choco-technologies/zip/releases/download/v<version>/unzip-v<version>-<arch_name>.zip
